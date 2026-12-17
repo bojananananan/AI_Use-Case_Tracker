@@ -12,11 +12,11 @@ A lightweight workspace for recording where AI helps teams save time. Employees 
 
 1. Install Node.js 20 or newer.
 2. Install dependencies with `npm install`.
-3. Copy `.env.example` to `.env` and set the Supabase project URL and publishable/anon key. Set the demo manager credentials after creating that account; these are intentionally displayed on the login page for the grader.
+3. Copy `.env.example` to `.env` and set `VITE_SUPABASE_URL` and `VITE_SUPABASE_PUBLISHABLE_KEY`. Set the demo manager credentials after creating that account; these are intentionally displayed on the login page for the grader.
 4. Apply the SQL files in `supabase/migrations/` to your Supabase project, in order.
 5. Run `npm run dev`.
 
-The frontend must use only the Supabase publishable/anon key. Never place the service-role key in this repository or a `VITE_` variable.
+The frontend uses the Supabase publishable key. The client still checks access through the signed-in user's role and the database RLS policies. Never place a Supabase secret key or legacy service-role key in the repository or a `VITE_` variable.
 
 ## Supabase setup
 
@@ -28,7 +28,7 @@ The frontend must use only the Supabase publishable/anon key. Never place the se
 
 ## Deployment
 
-Connect the repository to Netlify. Set `VITE_SUPABASE_URL`, `VITE_SUPABASE_ANON_KEY`, `VITE_DEMO_MANAGER_EMAIL`, and `VITE_DEMO_MANAGER_PASSWORD` in site environment variables. The manager demo credentials are public by design and must only be used for the evaluation account. The `public/_redirects` file supports client-side routes on refresh.
+Connect the repository to Netlify. Set `VITE_SUPABASE_URL`, `VITE_SUPABASE_PUBLISHABLE_KEY`, `VITE_DEMO_MANAGER_EMAIL`, and `VITE_DEMO_MANAGER_PASSWORD` in site environment variables. The manager demo credentials are public by design and must only be used for the evaluation account. The `public/_redirects` file supports client-side routes on refresh.
 
 ## Project structure
 
