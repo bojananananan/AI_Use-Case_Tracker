@@ -24,7 +24,7 @@ The frontend must use only the Supabase publishable/anon key. Never place the se
 - Disable email confirmation for the classroom project.
 - Set the Auth Site URL to the deployed Netlify URL.
 - Create a manager account by signing up, then change its `profiles.role` to `manager` from the Supabase dashboard.
-- Add the demo manager email and password to the login page before submission.
+- Set `VITE_DEMO_MANAGER_EMAIL` and `VITE_DEMO_MANAGER_PASSWORD` so the login page displays the demo sign-in details before submission.
 
 ## Deployment
 
@@ -39,5 +39,9 @@ src/contexts/        Auth session state
 src/lib/             Supabase client and API helpers
 src/pages/           Login, employee, manager, and dashboard screens
 supabase/migrations/ Database schema, trigger, seed, and RLS policies
-.claude/skills/      Repeatable project workflow
+.agents/skills/      Reusable Codex project workflows
 ```
+
+## Working with Codex
+
+Open the repository root in Codex or its IDE extension. Codex reads `AGENTS.md` for the project conventions. The checked-in skill at `.agents/skills/dashboard-metric/SKILL.md` is available for dashboard metric changes; invoke it with `$dashboard-metric`.
