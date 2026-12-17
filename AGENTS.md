@@ -21,7 +21,7 @@ Use the shared table names `departments`, `profiles`, and `use_cases`. Roles are
 - New profiles must receive `employee` role from the database trigger. Never accept role from signup metadata.
 - Employees can access only their own use cases and cannot alter `status` or `manager_comment`.
 - Managers can read all use cases and update status/comments; manager status is assigned manually in Supabase.
-- Use `VITE_SUPABASE_URL` and `VITE_SUPABASE_ANON_KEY` for the Supabase client. `VITE_DEMO_MANAGER_EMAIL` and `VITE_DEMO_MANAGER_PASSWORD` are public demo-account details, displayed on the login screen for evaluation. Never use a service-role key in the browser, repository, or Netlify frontend variables.
+- Use `VITE_SUPABASE_URL` and `VITE_SUPABASE_PUBLISHABLE_KEY` for the Supabase client. `VITE_DEMO_MANAGER_EMAIL` and `VITE_DEMO_MANAGER_PASSWORD` are public demo-account details, displayed on the login screen for evaluation. Never use a secret or service-role key in the browser, repository, or Netlify frontend variables.
 - Keep `.env` ignored and `.env.example` value-free.
 - Put schema changes in new SQL migrations. Do not edit a migration after it has been applied to a shared database.
 - Use feature branches and merge through pull requests. Keep `main` deployable.

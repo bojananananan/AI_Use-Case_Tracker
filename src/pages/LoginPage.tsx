@@ -29,7 +29,7 @@ export function LoginPage() {
 
   const submit = async (event: React.FormEvent<HTMLFormElement>) => {
     event.preventDefault()
-    if (!isSupabaseConfigured) { setError('Connect a Supabase project by setting VITE_SUPABASE_URL and VITE_SUPABASE_ANON_KEY.'); return }
+    if (!isSupabaseConfigured) { setError('Connect a Supabase project by setting VITE_SUPABASE_URL and VITE_SUPABASE_PUBLISHABLE_KEY.'); return }
     setBusy(true); setError('')
     if (mode === 'login') {
       const { error: authError } = await supabase.auth.signInWithPassword({ email, password })
