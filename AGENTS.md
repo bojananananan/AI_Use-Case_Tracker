@@ -1,4 +1,4 @@
-# AI Use-Case Tracker
+# AI Use-Case Tracker — Codex project guidance
 
 ## Stack and commands
 - Vite + React + TypeScript + Tailwind CSS.
@@ -11,7 +11,7 @@
 - `src/lib/`: Supabase client and data access.
 - `src/pages/`: login, employee, review, and dashboard screens.
 - `supabase/migrations/`: source of truth for database schema, triggers, seed data, and RLS.
-- `.claude/skills/`: reusable project workflows.
+- `.agents/skills/`: reusable Codex project workflows. Invoke the dashboard workflow as `$dashboard-metric` when adding or changing a dashboard number.
 
 ## Database vocabulary
 Use the shared table names `departments`, `profiles`, and `use_cases`. Roles are `employee` and `manager`. Statuses are `Idea`, `Testing`, `In use`, and `Rejected`. Tools are `ChatGPT`, `Claude`, `Copilot`, `Gemini`, and `Other`.
@@ -21,7 +21,7 @@ Use the shared table names `departments`, `profiles`, and `use_cases`. Roles are
 - New profiles must receive `employee` role from the database trigger. Never accept role from signup metadata.
 - Employees can access only their own use cases and cannot alter `status` or `manager_comment`.
 - Managers can read all use cases and update status/comments; manager status is assigned manually in Supabase.
-- Use only `VITE_SUPABASE_URL` and `VITE_SUPABASE_ANON_KEY` in frontend code. Never use a service-role key in the browser, repository, or Netlify frontend variables.
+- Use `VITE_SUPABASE_URL` and `VITE_SUPABASE_ANON_KEY` for the Supabase client. `VITE_DEMO_MANAGER_EMAIL` and `VITE_DEMO_MANAGER_PASSWORD` are public demo-account details, displayed on the login screen for evaluation. Never use a service-role key in the browser, repository, or Netlify frontend variables.
 - Keep `.env` ignored and `.env.example` value-free.
 - Put schema changes in new SQL migrations. Do not edit a migration after it has been applied to a shared database.
 - Use feature branches and merge through pull requests. Keep `main` deployable.

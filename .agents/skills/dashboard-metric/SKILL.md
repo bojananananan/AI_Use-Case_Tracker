@@ -10,4 +10,4 @@ description: Add or update a dashboard metric while keeping its definition consi
 3. Handle loading, empty, and error states in the same visual style as neighboring metrics.
 4. Keep the display accessible: label the number and include units where applicable.
 5. Confirm the calculation from the underlying rows. Weekly hours saved totals count only `In use` records.
-6. Update this skill or `CLAUDE.md` if the shared conventions change.
+6. Update this skill or `AGENTS.md` if the shared conventions change.
